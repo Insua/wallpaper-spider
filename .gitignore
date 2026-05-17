@@ -1,0 +1,23 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Tooling caches and local IDE files
+.pytest_cache/
+.ruff_cache/
+.idea/
+
+# Local downloader outputs and state
+data/
+
+# AI assistant metadata and generated docs
+/.claude/
+/CLAUDE.md
+/docs/superpowers/
