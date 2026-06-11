@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 DEFAULT_START_URL = "https://motionbgs.com/tag:anime/"
-DEFAULT_TARGET_LIBRARY = Path("/home/insua/soft/live-wallpaper/mp4")
+DEFAULT_TARGET_LIBRARY = Path("/home/insua/data/work/soft/live-wallpaper/mp4")
 
 
 @dataclass(frozen=True)
@@ -64,7 +64,9 @@ def parse_args(argv: list[str] | None = None) -> CommandConfig:
     resume_group.add_argument("--resume", dest="resume", action="store_true", default=True)
     resume_group.add_argument("--no-resume", dest="resume", action="store_false")
 
-    subparsers.add_parser("sync-local-library")
+    sync_parser = subparsers.add_parser("sync-local-library")
+    sync_parser.add_argument("--source-root", type=Path, default=Path("data/downloads"))
+    sync_parser.add_argument("--target-root", type=Path, default=DEFAULT_TARGET_LIBRARY)
 
     args = parser.parse_args(argv)
     if args.command == "download":
@@ -80,4 +82,7 @@ def parse_args(argv: list[str] | None = None) -> CommandConfig:
             fresh_pages=args.fresh_pages,
         )
 
-    return LocalSyncCommandConfig()
+    return LocalSyncCommandConfig(
+        source_root=args.source_root,
+        target_root=args.target_root,
+    )

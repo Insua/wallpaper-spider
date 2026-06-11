@@ -24,4 +24,10 @@ Use this when the site has new content and you only want to rescan the first few
 python main.py sync-local-library
 ```
 
-Use this after downloading to sync files from `data/downloads/` into `/home/insua/soft/live-wallpaper/mp4`. It skips files whose SHA-256 already exists in the target library, overwrites same-name files with different content, and copies brand-new files into the flat target directory.
+Use this after downloading to sync files from `data/downloads/` into the local wallpaper library. By default it copies into `/home/insua/data/work/soft/live-wallpaper/mp4`. It skips files whose SHA-256 already exists in the target library, overwrites same-name files with different content, and copies brand-new files into the flat target directory.
+
+Both the source and target directories are configurable:
+
+```bash
+python main.py sync-local-library --source-root data/downloads --target-root /path/to/library/mp4
+```

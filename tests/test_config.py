@@ -40,7 +40,17 @@ def test_parse_args_sync_local_library_subcommand_defaults() -> None:
 
     assert isinstance(config, LocalSyncCommandConfig)
     assert config.source_root == Path("data/downloads")
-    assert config.target_root == Path("/home/insua/soft/live-wallpaper/mp4")
+    assert config.target_root == Path("/home/insua/data/work/soft/live-wallpaper/mp4")
+
+
+def test_parse_args_sync_local_library_subcommand_accepts_custom_roots() -> None:
+    config = parse_args(
+        ["sync-local-library", "--source-root", "/tmp/src", "--target-root", "/tmp/dst"]
+    )
+
+    assert isinstance(config, LocalSyncCommandConfig)
+    assert config.source_root == Path("/tmp/src")
+    assert config.target_root == Path("/tmp/dst")
 
 
 def test_extract_tag_slug_from_start_url() -> None:
